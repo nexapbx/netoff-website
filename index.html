@@ -5,7 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NetOff — App Internet Control</title>
 <meta name="description" content="NetOff lets you take selected apps offline while everything else stays connected. Per-app internet control, quick block, schedules and themes for Android.">
-<meta name="theme-color" content="#0B57D0">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F7F9">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B0B0F">
+<link rel="canonical" href="https://netoff.nexaofficial.cv/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NetOff">
+<meta property="og:title" content="NetOff — App Internet Control">
+<meta property="og:description" content="Take any app offline. Keep the rest online. Per-app internet control, quick block, schedules and themes for Android.">
+<meta property="og:url" content="https://netoff.nexaofficial.cv/">
+<meta property="og:image" content="https://netoff.nexaofficial.cv/assets/share-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NetOff — App Internet Control">
+<meta name="twitter:description" content="Take any app offline. Keep the rest online.">
+<meta name="twitter:image" content="https://netoff.nexaofficial.cv/assets/share-preview.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B57D0'/%3E%3Cg fill='none' stroke='white' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M14 27a25 25 0 0 1 36 0'/%3E%3Cpath d='M21 35a15 15 0 0 1 22 0'/%3E%3Cpath d='M19 15 45 49'/%3E%3C/g%3E%3Ccircle cx='32' cy='43' r='4' fill='white'/%3E%3C/svg%3E">
 <script>
 /* ============================================================
@@ -15,6 +29,7 @@
    NOTE: downloadUrl is a PLACEHOLDER (google.com) until the
    real download link is provided.
    ============================================================ */
+try{var _t=(location.search.match(/[?&]theme=(dark|light)/)||[])[1]||localStorage.getItem('netoff-theme');if(_t==='dark'||_t==='light')document.documentElement.setAttribute('data-theme',_t);}catch(e){}
 const NETOFF_CONFIG = {
   version: "2.2.8",
   downloadUrl: "https://www.google.com/", /* PLACEHOLDER — replace with real download link */
@@ -52,6 +67,8 @@ const NETOFF_CONFIG = {
     overflow-x:hidden;
   }
   a{color:inherit;text-decoration:none}
+  :focus-visible{outline:3px solid var(--primary);outline-offset:3px;border-radius:8px}
+  .switch:focus-visible{outline-offset:5px;border-radius:999px}
   .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
 
   /* ---------- Logo (dashboard style: flat blue rounded square) ---------- */
@@ -75,7 +92,7 @@ const NETOFF_CONFIG = {
   .brand-name{font-size:21px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
   .brand-sub{font-size:12.5px;color:var(--muted)}
   nav{display:flex;gap:6px;align-items:center}
-  nav a{padding:9px 14px;border-radius:999px;font-size:15px;font-weight:550;color:var(--muted)}
+  nav a{padding:12px 14px;border-radius:999px;font-size:15px;font-weight:550;color:var(--muted)}
   nav a:hover{background:var(--surface-2);color:var(--text)}
   .icon-btn{
     width:44px;height:44px;border-radius:50%;border:1px solid var(--outline);
@@ -359,10 +376,10 @@ const NETOFF_CONFIG = {
   .app-row .nm{font-weight:650;font-size:15.5px}
   .app-row .st{color:var(--muted);font-size:13px}
   .app-row .grow{margin-left:auto}
-  .switch{position:relative;width:52px;height:32px;flex:none;cursor:pointer;border:none;background:none;padding:0}
-  .switch::before{content:"";position:absolute;inset:0;border-radius:999px;background:var(--surface-2);
+  .switch{position:relative;width:52px;height:44px;flex:none;cursor:pointer;border:none;background:none;padding:0}
+  .switch::before{content:"";position:absolute;left:0;right:0;top:6px;height:32px;border-radius:999px;background:var(--surface-2);
     border:1px solid var(--outline);transition:background .2s}
-  .switch::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;
+  .switch::after{content:"";position:absolute;top:10px;left:4px;width:24px;height:24px;border-radius:50%;
     background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:left .2s}
   .switch[aria-checked="true"]::before{background:var(--primary);border-color:var(--primary)}
   .switch[aria-checked="true"]::after{left:24px}
@@ -387,7 +404,7 @@ const NETOFF_CONFIG = {
   footer{margin-top:84px;border-top:1px solid var(--outline);padding:42px 0 48px}
   .footer-in{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
   .footer-links{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
-  .footer-links a{padding:8px 14px;border-radius:999px;color:var(--muted);font-size:14.5px;font-weight:550}
+  .footer-links a{padding:12px 14px;border-radius:999px;color:var(--muted);font-size:14.5px;font-weight:550}
   .footer-links a:hover{background:var(--surface-2);color:var(--text)}
   .copyright{width:100%;color:var(--muted);font-size:13.5px;margin-top:18px}
 
@@ -458,7 +475,7 @@ const NETOFF_CONFIG = {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 20h16"/></svg>
             Download APK
           </a>
-          <a class="btn btn-soft js-follow" href="https://whatsapp.com/channel/0029VbDcaoeChq6PVjfu1M1k" target="_blank" rel="noopener">
+          <a class="btn btn-soft js-follow" href="https://whatsapp.com/channel/0029VbDcaoeChq6PVjfu1M1k" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.24 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.07-.1-.23-.16-.48-.28z"/></svg>
             Follow on WhatsApp
           </a>
@@ -703,7 +720,7 @@ const NETOFF_CONFIG = {
       <a href="#features">Features</a>
       <a href="#how">How it works</a>
       <a href="#download">Download</a>
-      <a class="js-follow" href="https://whatsapp.com/channel/0029VbDcaoeChq6PVjfu1M1k" target="_blank" rel="noopener">WhatsApp Channel</a>
+      <a class="js-follow" href="https://whatsapp.com/channel/0029VbDcaoeChq6PVjfu1M1k" target="_blank" rel="noopener noreferrer">WhatsApp Channel</a>
     </div>
     <p class="copyright">© <span id="year"></span> NetOff. All rights reserved.</p>
   </div>
@@ -719,6 +736,31 @@ const NETOFF_CONFIG = {
   document.querySelectorAll('.js-android').forEach(function(el){ el.textContent = cfg.androidRequirement; });
   document.getElementById('year').textContent = new Date().getFullYear();
 
+  /* Server control: the same update JSON the app reads also drives this
+     page (version / download / follow). NETOFF_CONFIG above is the instant
+     fallback if the fetch fails or the visitor is offline. Only https
+     URLs from the JSON are ever applied. */
+  function applyConfig(c){
+    document.querySelectorAll('.js-download').forEach(function(a){ a.href = c.downloadUrl; });
+    document.querySelectorAll('.js-follow').forEach(function(a){ a.href = c.followUrl; });
+    document.querySelectorAll('.js-version').forEach(function(el){ el.textContent = 'Version ' + c.version; });
+  }
+  function httpsUrl(u){ return (typeof u === 'string' && /^https:\/\/[^\s]+$/.test(u)) ? u : null; }
+  if (window.fetch){
+    fetch('https://raw.githubusercontent.com/nexapbx/netoff-update/main/update.json', {cache:'no-cache'})
+      .then(function(r){ if (!r.ok) throw new Error('bad status'); return r.json(); })
+      .then(function(j){
+        var next = { version: cfg.version, downloadUrl: cfg.downloadUrl, followUrl: cfg.followUrl };
+        if (j && typeof j.version_name === 'string' && /^[0-9]+(\.[0-9]+){1,3}$/.test(j.version_name)) next.version = j.version_name;
+        var dl = httpsUrl(j && (j.download_url || j.mediafire_url));
+        if (dl) next.downloadUrl = dl;
+        var fl = httpsUrl(j && (j.follow_url || j.whatsapp_channel));
+        if (fl) next.followUrl = fl;
+        applyConfig(next);
+      })
+      .catch(function(){ /* fallback config already applied */ });
+  }
+
   /* Theme toggle (light default, matching app palettes) */
   var root = document.documentElement;
   try {
@@ -727,9 +769,12 @@ const NETOFF_CONFIG = {
     var saved = localStorage.getItem('netoff-theme');
     if (!urlTheme && (saved === 'dark' || saved === 'light')) root.setAttribute('data-theme', saved);
   } catch(e){}
-  document.getElementById('themeBtn').addEventListener('click', function(){
+  var themeBtn = document.getElementById('themeBtn');
+  function syncThemeBtn(){ themeBtn.setAttribute('aria-pressed', root.getAttribute('data-theme') === 'dark' ? 'true' : 'false'); }
+  syncThemeBtn();
+  themeBtn.addEventListener('click', function(){
     var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
+    root.setAttribute('data-theme', next); syncThemeBtn();
     try { localStorage.setItem('netoff-theme', next); } catch(e){}
   });
 
@@ -792,7 +837,7 @@ const NETOFF_CONFIG = {
       sw.setAttribute('role','switch');
       sw.setAttribute('aria-checked', app.off ? 'true' : 'false');
       sw.setAttribute('aria-label', 'Block internet for ' + app.name);
-      sw.addEventListener('click', function(){ app.off = !app.off; render(); });
+      sw.addEventListener('click', function(ev){ app.off = !app.off; render(); if (ev.detail === 0){ var ns = box.querySelectorAll('.switch')[i]; if (ns) ns.focus(); } });
       row.appendChild(sw);
       box.appendChild(row);
     });
@@ -862,7 +907,18 @@ const NETOFF_CONFIG = {
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){
       setState('protection'); return;
     }
-    function wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+    var onScreen = true;
+    if ('IntersectionObserver' in window){
+      new IntersectionObserver(function(en){ onScreen = en[0].isIntersecting; }, {threshold:.05}).observe(phone);
+    }
+    function wait(ms){
+      return new Promise(function(r){
+        (function tick(){
+          if (document.hidden || !onScreen){ setTimeout(tick, 350); return; }
+          setTimeout(r, ms);
+        })();
+      });
+    }
     function moveTo(x, y){ cursor.style.left = x + '%'; cursor.style.top = y + '%'; }
     function clickAt(x, y){
       ripple.style.left = x + '%'; ripple.style.top = y + '%';
